@@ -4,7 +4,10 @@ import edu.westga.comp2320.events.Event;
 import edu.westga.comp2320.manager.ResourceManager;
 import edu.westga.comp2320.resources.Resource;
 
-public class CheckoutEvent  extends Event {
+import static edu.westga.comp2320.SimulationParameters.PROBABILITY_OF_LAPTOP;
+import static edu.westga.comp2320.SimulationParameters.PROBABILITY_OF_TABLET;
+
+public class CheckoutEvent extends Event {
     private ResourceManager resourceManager;
 
     /**
@@ -23,7 +26,17 @@ public class CheckoutEvent  extends Event {
 
     @Override
     public Event processEvent() {
-        Resource resource = this.resourceManager.getResource();
+        int randomNumber = (int) (Math.random() * 100);
+        String resourceType;
+
+        if (randomNumber < PROBABILITY_OF_LAPTOP) {
+            resourceType = "Laptop";
+        } else if (randomNumber < PROBABILITY_OF_LAPTOP + PROBABILITY_OF_TABLET) {
+            resourceType = "Tablet";
+        } else { resourceType = "StudyRoom";
+
+        }
+        Resource resource = this.resourceManager.getResourceByType(resourceType);
 
         if (resource == null) {
             System.out.println("*** resource not available at time " + getTime());

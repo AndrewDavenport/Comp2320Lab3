@@ -1,6 +1,10 @@
 package edu.westga.comp2320.manager;
 
 import edu.westga.comp2320.resources.Laptop;
+import edu.westga.comp2320.resources.Resource;
+import edu.westga.comp2320.resources.Tablet;
+import edu.westga.comp2320.resources.StudyRoom;
+
 import java.util.ArrayList;
 import static edu.westga.comp2320.SimulationParameters.*;
 
@@ -13,14 +17,29 @@ import static edu.westga.comp2320.SimulationParameters.*;
  * @author COMP2320
  */
 public class ResourceManager {
-    private ArrayList<Laptop> inventory;
+    private ArrayList<Resource> inventory;
 
     /**
      * Constructs a ResourceManager and generates the initial inventory of resources.
      */
     public ResourceManager() {
-        this.inventory = new ArrayList<Laptop>();
+        this.inventory = new ArrayList<Resource>();
         this.generateLaptopInventory();
+        this.generateTabletInventory();
+        this.generateStudyRoomInventory();
+    }
+
+    private void generateTabletInventory() {
+        for (int i = 0; i < NUMBER_OF_TABLETS; i++) {
+            this.inventory.add(new Tablet());
+        }
+    }
+
+    private void generateStudyRoomInventory() {
+        for (int i = 0; i < NUMBER_OF_STUDY_ROOMS; i++) {
+            this.inventory.add(new StudyRoom());
+
+        }
     }
 
     private void generateLaptopInventory() {
@@ -30,14 +49,22 @@ public class ResourceManager {
     }
 
     /**
-     * Returns a laptop from the inventory.
+     * Retrieves an available resource of the specified type from
+     * the inventory
      *
-     * @return a laptop, or null if the inventory is empty
+     * @param resourceType the type of resource to retrieve
+     * ("Laptop", "Tablet", "StudyRoom")
+     * @return an available Resource of the specified type, or null
+     * if no resource of the given type is available
      */
-    public Laptop getResource() {
-        if (this.inventory.isEmpty()) {
-            return null;
+    public Resource getResourceByType(String resourceType) {
+        for (int i = 0; i < this.inventory.size(); i++) {
+            Resource resource = this.inventory.get(i);
+            if (resource.getType().equals(resourceType)) {
+                this.inventory.remove(i);
+                return resource;
+            }
         }
-        return this.inventory.getFirst();
+        return null;
     }
 }
