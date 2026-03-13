@@ -6,7 +6,15 @@ package edu.westga.comp2320.resources;
  *
  * @author COMP2320
  */
-public abstract class Resource {
+public abstract class Resource implements Borrowable {
+    private boolean available;
+
+    /**
+     * Creates new Resource and marks it as available
+     */
+    public Resource() {
+        this.available = true;
+    }
 
     /**
      * Returns the unique code identifying this resource.
@@ -23,8 +31,26 @@ public abstract class Resource {
      */
     public abstract String getType();
 
+    public abstract int getCheckoutDuration();
+
+    @Override
+    public void borrow() {
+        this.available = false;
+    }
+
+    @Override
+    public void returnItem() {
+        this.available = true;
+    }
+
+    @Override
+    public boolean isAvailable() {
+        return this.available;
+    }
+
     @Override
     public String toString() {
         return this.getCode();
     }
 }
+

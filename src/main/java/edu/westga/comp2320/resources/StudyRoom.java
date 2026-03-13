@@ -1,5 +1,7 @@
 package edu.westga.comp2320.resources;
 
+import static edu.westga.comp2320.SimulationParameters.STUDY_ROOM_CHECKOUT_DURATION;
+
 /**
  * The studyroom class represents a studyroom resource in the resource center.
  * Each studyroom has a unique code and a defined checkout duration.
@@ -18,6 +20,11 @@ public class StudyRoom extends Resource {
     public StudyRoom() {
         studyroomCount++;
         this.code = TYPE + "-" + studyroomCount;
+    }
+
+    @Override
+    public int getCheckoutDuration() {
+        return STUDY_ROOM_CHECKOUT_DURATION;
     }
 
     @Override

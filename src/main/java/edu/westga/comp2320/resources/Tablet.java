@@ -24,6 +24,11 @@ public class Tablet extends Resource {
     }
 
     @Override
+    public int getCheckoutDuration() {
+        return TABLET_CHECKOUT_DURATION;
+    }
+
+    @Override
     public String getCode() {
         return this.code;
     }

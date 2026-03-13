@@ -21,6 +21,7 @@ public class ReturnEvent extends Event {
 
     @Override
     public Event processEvent() {
+        this.resource.returnItem();
         System.out.println("Return of " + resource + " at time " + getTime());
         return null;
     }

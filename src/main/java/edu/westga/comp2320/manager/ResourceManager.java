@@ -60,8 +60,7 @@ public class ResourceManager {
     public Resource getResourceByType(String resourceType) {
         for (int i = 0; i < this.inventory.size(); i++) {
             Resource resource = this.inventory.get(i);
-            if (resource.getType().equals(resourceType)) {
-                this.inventory.remove(i);
+            if (resource.getType().equals(resourceType) && resource.isAvailable()) {
                 return resource;
             }
         }

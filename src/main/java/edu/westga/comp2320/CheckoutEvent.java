@@ -42,8 +42,9 @@ public class CheckoutEvent extends Event {
             System.out.println("*** resource not available at time " + getTime());
             return null;
         } else {
+            resource.borrow();
             System.out.println("Checkout of " + resource + " at time " + getTime());
-            int returnTime = getTime() + (int) (Math.random() * 41) + 20;
+            int returnTime = getTime() + (int) (Math.random() * (resource.getCheckoutDuration() - 19)) + 20;
             return new ReturnEvent(returnTime, resource);
         }
     }

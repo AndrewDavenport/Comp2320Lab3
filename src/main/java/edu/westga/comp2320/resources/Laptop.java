@@ -23,6 +23,11 @@ public class Laptop extends Resource {
     }
 
     @Override
+    public int getCheckoutDuration() {
+        return LAPTOP_CHECKOUT_DURATION;
+    }
+
+    @Override
     public String getCode() {
         return this.code;
     }
