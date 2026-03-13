@@ -27,7 +27,7 @@ public class ResourceCenter {
         int time = 0;
         while (time < SIMULATION_DURATION) {
             time += MIN_CHECKOUT_INTERVAL + rand.nextInt(MAX_CHECKOUT_INTERVAL - MIN_CHECKOUT_INTERVAL);
-//            this.eventQueue.add(new CheckoutEvent(time, resourceManager));
+            this.eventQueue.add(new CheckoutEvent(time, resourceManager));
         }
     }
 
